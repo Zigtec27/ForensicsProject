@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Speech & Debate Elo Rankings</title>
+<title>Speech & Debate Analytic Rankings</title>
 
 <style>
 :root{
@@ -372,7 +372,7 @@ footer{
 
 <header>
   <div class="eyebrow">Tournament analytics</div>
-  <h1>Speech & Debate Elo Rankings</h1>
+  <h1>Speech & Debate Analytic Rankings</h1>
   <p class="sub">
     School standings, event ratings, and competitor season profiles.
   </p>
@@ -397,7 +397,7 @@ footer{
     </select>
 
     <select id="event">
-      <option value="elo">Overall Elo</option>
+      <option value="elo">Overall Rating</option>
     </select>
 
     <select id="group">
@@ -419,7 +419,7 @@ footer{
     </div>
 
     <div class="stat">
-      <div class="label" id="topEloLabel">Highest Elo</div>
+      <div class="label" id="topEloLabel">Highest Rating</div>
       <div class="value" id="topElo">—</div>
     </div>
   </section>
@@ -442,8 +442,8 @@ footer{
           <tr>
             <th>Rank</th>
             <th>School</th>
-            <th id="scoreHeading">Overall Elo</th>
-            <th>Average Elo</th>
+            <th id="scoreHeading">Overall Rating</th>
+            <th>Average Rating</th>
             <th>Competitors</th>
           </tr>
         </thead>
@@ -467,7 +467,7 @@ footer{
       </div>
 
       <div>
-        <div class="hint">School Elo (average competitor Elo)</div>
+        <div class="hint">School Rating (average competitor Rating)</div>
         <div class="big-elo" id="detailElo">—</div>
       </div>
     </div>
