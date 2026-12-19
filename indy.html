@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Individual Speech & Debate Elo Rankings</title>
+<title>Individual Speech & Debate Analytical Rankings</title>
 
 <style>
 :root{
@@ -172,7 +172,7 @@ tbody tr:last-child td{border-bottom:0}
 .person-name{font-weight:700}
 .school-name{color:#cbd7eb}
 
-.elo{
+.rating{
   font-variant-numeric:tabular-nums;
   font-weight:750
 }
@@ -320,7 +320,7 @@ footer{
 
 <header>
   <div class="eyebrow">Tournament analytics</div>
-  <h1>Individual Elo Rankings</h1>
+  <h1>Individual Analytical Rankings</h1>
   <p class="sub">
     Competitor standings, individual event ratings, and career profiles.
   </p>
@@ -346,7 +346,7 @@ footer{
     </select>
 
     <select id="event">
-      <option value="overall">Overall Elo</option>
+      <option value="overall">Overall Rating</option>
     </select>
 
     <select id="school">
@@ -368,7 +368,7 @@ footer{
     </div>
 
     <div class="stat">
-      <div class="label" id="topEloLabel">Highest Elo</div>
+      <div class="label" id="topEloLabel">Highest Rating</div>
       <div class="value" id="topElo">—</div>
     </div>
   </section>
@@ -392,7 +392,7 @@ footer{
             <th>Rank</th>
             <th>Competitor</th>
             <th>School</th>
-            <th id="scoreHeading">Overall Elo</th>
+            <th id="scoreHeading">Overall Rating</th>
             <th>Appearances</th>
             <th>Finals rate</th>
           </tr>
@@ -415,7 +415,7 @@ footer{
       </div>
 
       <div>
-        <div class="hint">Career Elo</div>
+        <div class="hint">Career Rating</div>
         <div class="big-elo" id="detailElo">—</div>
       </div>
     </div>
@@ -499,12 +499,12 @@ function keyIsMetadata(key) {
   ].includes(key);
 }
 
-// Get a competitor's Elo for the selected event.
+// Get a competitor's rating for the selected event.
 function competitorRating(person, event) {
   const career = person.data.Career || {};
 
   if (event === "overall") {
-    return number(career.elo);
+    return number(career.rating);
   }
 
   const record = person.data[event];
@@ -513,7 +513,7 @@ function competitorRating(person, event) {
     return null;
   }
 
-  return number((record.Career || record).elo);
+  return number((record.Career || record).rating);
 }
 
 
@@ -537,9 +537,9 @@ function init(personRaw, allowedSchools) {
   ].sort();
 
   $("event").innerHTML =
-    '<option value="overall">Overall Elo</option>' +
+    '<option value="overall">Overall Rating</option>' +
     events.map(event =>
-      `<option value="${esc(event)}">${esc(event)} Elo</option>`
+      `<option value="${esc(event)}">${esc(event)} Rating</option>`
     ).join("");
 
   $("event").value =
@@ -596,11 +596,11 @@ function render() {
 
   $("topEloLabel").textContent =
     event === "overall"
-      ? "Highest Elo"
-      : `Highest ${event} Elo`;
+      ? "Highest Rating"
+      : `Highest ${event} Rating`;
 
   $("scoreHeading").textContent =
-    event === "overall" ? "Overall Elo" : `${event} Elo`;
+    event === "overall" ? "Overall Rating" : `${event} Rating`;
 
   $("tableTitle").textContent =
     event === "overall"
@@ -706,13 +706,13 @@ function showPerson(person) {
   $("personDetail").classList.add("show");
   $("detailName").textContent = person.name;
   $("detailSchool").textContent = person.school;
-  $("detailElo").textContent = fmt(career.elo);
+  $("detailElo").textContent = fmt(career.rating);
 
   let html = `
     <div class="detail-grid">
-      ${metric("Career Elo", fmt(career.elo))}
+      ${metric("Career Rating", fmt(career.rating))}
       ${metric("Total appearances", fmt(totalAppearances))}
-      ${metric("Average event Elo", fmt(d["average events"]))}
+      ${metric("Average event Rating", fmt(d["average events"]))}
       ${metric("Finals rate", pct(career["finals percentage"]))}
       ${metric("Finals placement points", fmt(career["finals points"]))}
       ${metric("Average speaks", fmt(career["average speaks"]))}
@@ -753,8 +753,8 @@ function showPerson(person) {
           ${finalsStats(stats)}
 
           <div class="group-stat" style="margin-top:12px">
-            <small>Group Elo</small>
-            <strong>${fmt(stats.elo)}</strong>
+            <small>Group Rating</small>
+            <strong>${fmt(stats.rating)}</strong>
           </div>
 
           <div class="group-share">
@@ -804,8 +804,8 @@ function showPerson(person) {
           <h3>${esc(event)}</h3>
 
           <div class="group-stat" style="margin-bottom:12px">
-            <small>Event Elo</small>
-            <strong>${fmt(stats.elo)}</strong>
+            <small>Event Rating</small>
+            <strong>${fmt(stats.rating)}</strong>
           </div>
 
           ${finalsStats(stats)}
@@ -947,10 +947,11 @@ async function loadSeasons() {
       if (
         !season.id ||
         !season.label ||
+        !season.schoolFile ||
         !season.personFile
       ) {
         throw new Error(
-          "Each season needs id, label, and personFile fields."
+          "Each season needs id, label, schoolFile, and personFile fields."
         );
       }
     }

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Speech & Debate Elo Rankings</title>
+<title>Speech & Debate Analytical Rankings</title>
 
 <style>
 :root{
@@ -151,7 +151,7 @@ tbody tr:last-child td{border-bottom:0}
 
 .rank{color:var(--muted);width:55px}
 .school{font-weight:650}
-.elo{font-variant-numeric:tabular-nums;font-weight:750}
+.rating{font-variant-numeric:tabular-nums;font-weight:750}
 
 .bar{
   height:5px;
@@ -372,7 +372,7 @@ footer{
 
 <header>
   <div class="eyebrow">Tournament analytics</div>
-  <h1>Speech & Debate Elo Rankings</h1>
+  <h1>Speech & Debate Analytical Rankings</h1>
   <p class="sub">
     School standings, event ratings, and competitor season profiles.
   </p>
@@ -397,7 +397,7 @@ footer{
     </select>
 
     <select id="event">
-      <option value="elo">Overall Elo</option>
+      <option value="overall">Overall Rating</option>
     </select>
 
     <select id="group">
@@ -419,7 +419,7 @@ footer{
     </div>
 
     <div class="stat">
-      <div class="label" id="topEloLabel">Highest Elo</div>
+      <div class="label" id="topEloLabel">Highest Rating</div>
       <div class="value" id="topElo">—</div>
     </div>
   </section>
@@ -442,8 +442,8 @@ footer{
           <tr>
             <th>Rank</th>
             <th>School</th>
-            <th id="scoreHeading">Overall Elo</th>
-            <th>Average Elo</th>
+            <th id="scoreHeading">Overall Rating</th>
+            <th>Average Rating</th>
             <th>Competitors</th>
           </tr>
         </thead>
@@ -467,7 +467,7 @@ footer{
       </div>
 
       <div>
-        <div class="hint">School Elo (average competitor Elo)</div>
+        <div class="hint">School Rating (average competitor Rating)</div>
         <div class="big-elo" id="detailElo">—</div>
       </div>
     </div>
@@ -563,14 +563,14 @@ function normalize(schoolRaw, personRaw) {
 }
 
 // Read school event Elo directly from the school rankings file.
-function eventEloForSchool(school, event) {
-  return number(school.data[event + " elo"]);
+function eventRatingForSchool(school, event) {
+  return number(school.data[event + " rating"]);
 }
 
 function rating(school, key) {
-  return key === "elo"
-    ? number(school.data.elo)
-    : eventEloForSchool(school, key);
+  return key === "overall"
+    ? number(school.data.rating)
+    : eventRatingForSchool(school, key);
 }
 
 function init(schoolRaw, personRaw) {
@@ -585,8 +585,8 @@ function init(schoolRaw, personRaw) {
     ...new Set(
       schools.flatMap(s =>
         Object.keys(s.data.scores || {})
-          .filter(key => key.endsWith(" elo"))
-          .map(key => key.slice(0, -4))
+          .filter(key => key.endsWith(" rating"))
+          .map(key => key.slice(0, -" rating".length))
       )
     )
   ].sort();
@@ -594,15 +594,15 @@ function init(schoolRaw, personRaw) {
   const ev = $("event");
 
   ev.innerHTML =
-    '<option value="elo">Overall Elo</option>' +
+    '<option value="overall">Overall Rating</option>' +
     EVENTS.map(e =>
-      `<option value="${esc(e)}">${esc(e)} Elo</option>`
+      `<option value="${esc(e)}">${esc(e)} Rating</option>`
     ).join("");
 
   ev.value =
-    previousEvent === "elo" || EVENTS.includes(previousEvent)
+    previousEvent === "overall" || EVENTS.includes(previousEvent)
       ? previousEvent
-      : "elo";
+      : "overall";
 
   const groups = [
     ...new Set(schools.map(s => s.data.district).filter(Boolean))
@@ -651,13 +651,13 @@ function render() {
   );
 
   $("topEloLabel").textContent =
-    key === "elo" ? "Highest Elo" : `Highest ${key} Elo`;
+    key === "overall" ? "Highest Rating" : `Highest ${key} Rating`;
 
   $("scoreHeading").textContent =
-    key === "elo" ? "Overall Elo" : key + " Elo";
+    key === "overall" ? "Overall Rating" : key + " Rating";
 
   $("tableTitle").textContent =
-    key === "elo" ? "School leaderboard" : key + " leaderboard";
+    key === "overall" ? "School leaderboard" : key + " leaderboard";
 
   $("resultCount").textContent =
     `${list.length} result${list.length === 1 ? "" : "s"}`;
@@ -672,7 +672,7 @@ function render() {
     // Only display average Elo when the selected Elo exists.
     const averageElo = score === null
       ? null
-      : number(s.data.ave ?? s.data["elo ave"]);
+      : number(s.data.ave ?? s.data["rating ave"]);
 
     const averageWidth = averageElo === null
       ? 0
@@ -721,22 +721,22 @@ function showSchool(name) {
 
   $("schoolDetail").classList.add("show");
   $("detailName").textContent = name;
-  $("detailElo").textContent = fmt(s.data.elo);
+  $("detailElo").textContent = fmt(s.data.rating);
 
   $("detailSub").textContent =
     `${s.competitors.length} competitor${s.competitors.length === 1 ? "" : "s"} listed`;
 
   $("eventMetrics").innerHTML = EVENTS.map(e => `
     <div class="metric">
-      <small>${esc(e)} Elo</small>
-      <strong>${fmt(eventEloForSchool(s, e))}</strong>
+      <small>${esc(e)} Rating</small>
+      <strong>${fmt(eventRatingForSchool(s, e))}</strong>
     </div>
   `).join("");
 
   $("rosterList").innerHTML = s.competitors.length
     ? s.competitors.map((c, i) => `
         <button data-person="${i}">
-          ${esc(c.name)} · ${fmt(c.data.Career?.elo)}
+          ${esc(c.name)} · ${fmt(c.data.Career?.rating)}
         </button>
       `).join("")
     : '<span class="hint">No competitor profiles found for this school.</span>';
@@ -790,9 +790,9 @@ function showPerson(person) {
   `;
 
   // Overall competitor statistics.
-  html += metric("Season Elo", fmt(c.elo ?? d.elo));
+  html += metric("Season Rating", fmt(c.rating ?? d.rating));
   html += metric("Total appearances", fmt(totalAppearances));
-  html += metric("Average event Elo", fmt(d["average events"]));
+  html += metric("Average event Rating", fmt(d["average events"]));
   html += metric("Average event rating", fmt(c.average_rank));
   html += metric("Overall finals rate", pct(c["finals percentage"]));
   html += metric("Average speaks", fmt(c["average speaks"]));
@@ -869,8 +869,8 @@ function showPerson(person) {
             </div>
 
             <div class="group-stat">
-              <small>Group Elo</small>
-              <strong>${fmt(stats.elo)}</strong>
+              <small>Group Rating</small>
+              <strong>${fmt(stats.rating)}</strong>
             </div>
 
           </div>
@@ -936,7 +936,7 @@ function showPerson(person) {
 
           <small>${esc(event)}</small>
 
-          <strong>Elo ${fmt(v.elo)}</strong>
+          <strong>Rating ${fmt(v.rating)}</strong>
 
           <div class="hint">
             Appearances: ${fmt(appearances)}
