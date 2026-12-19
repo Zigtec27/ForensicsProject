@@ -593,7 +593,9 @@ function init(schoolRaw, personRaw) {
           .map(key => key.slice(0, -" rating".length))
       )
     )
-  ].sort();
+  ].sort((a, b) =>
+    a.localeCompare(b, undefined, { sensitivity: "base" })
+  );
 
   const ev = $("event");
 
