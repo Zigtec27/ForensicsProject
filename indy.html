@@ -526,7 +526,21 @@ function init(personRaw, allowedSchools) {
 
   const previousEvent = $("event").value;
 
-  const events = [
+  const EVENT_ORDER = [
+    "ADS",
+    "CA",
+    "DI",
+    "Duo",
+    "Extemp",
+    "Impromptu",
+    "Info",
+    "PERS",
+    "Poetry",
+    "POI",
+    "Prose"
+  ];
+
+  const allEvents = [
     ...new Set(
       competitors.flatMap(person =>
         Array.isArray(person.data.events)
@@ -534,7 +548,14 @@ function init(personRaw, allowedSchools) {
           : []
       )
     )
-  ].sort();
+  ];
+
+  const events = [
+    ...EVENT_ORDER.filter(event => allEvents.includes(event)),
+    ...allEvents
+      .filter(event => !EVENT_ORDER.includes(event))
+      .sort((a, b) => a.localeCompare(b))
+  ];
 
   $("event").innerHTML =
     '<option value="overall">Overall Rating</option>' +
