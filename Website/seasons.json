@@ -1,0 +1,47 @@
+{
+  "default": "2026-27",
+  "seasons": [
+    {
+      "id": "2020-21",
+      "label": "2020–2021 Season",
+      "schoolFile": "2020-21/school_rankings.json",
+      "personFile": "2020-21/person_rankings.json"
+    },
+    {
+      "id": "2021-22",
+      "label": "2021–2022 Season",
+      "schoolFile": "2021-22/school_rankings.json",
+      "personFile": "2021-22/person_rankings.json"
+    },
+    {
+      "id": "2022-23",
+      "label": "2022–2023 Season",
+      "schoolFile": "2022-23/school_rankings.json",
+      "personFile": "2022-23/person_rankings.json"
+    },
+    {
+      "id": "2023-24",
+      "label": "2023–2024 Season",
+      "schoolFile": "2023-24/school_rankings.json",
+      "personFile": "2023-24/person_rankings.json"
+    },
+    {
+      "id": "2024-25",
+      "label": "2024–2025 Season",
+      "schoolFile": "2024-25/school_rankings.json",
+      "personFile": "2024-25/person_rankings.json"
+    },
+    {
+      "id": "2025-26",
+      "label": "2025–2026 Season",
+      "schoolFile": "2025-26/school_rankings.json",
+      "personFile": "2025-26/person_rankings.json"
+    },
+    {
+      "id": "2026-27",
+      "label": "2026–2027 Season",
+      "schoolFile": "2026-27/school_rankings.json",
+      "personFile": "2026-27/person_rankings.json"
+    }
+  ]
+}
