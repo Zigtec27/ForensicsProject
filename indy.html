@@ -537,7 +537,7 @@ function init(personRaw, allowedSchools) {
   ].sort();
 
   $("event").innerHTML =
-    '<option value="overall">Overall Elo</option>' +
+    '<option value="overall">Overall Rating</option>' +
     events.map(event =>
       `<option value="${esc(event)}">${esc(event)} Elo</option>`
     ).join("");
@@ -600,7 +600,7 @@ function render() {
       : `Highest ${event} Elo`;
 
   $("scoreHeading").textContent =
-    event === "overall" ? "Overall Elo" : `${event} Elo`;
+    event === "overall" ? "Overall Rating" : `${event} Elo`;
 
   $("tableTitle").textContent =
     event === "overall"
